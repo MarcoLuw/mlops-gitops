@@ -1,0 +1,25 @@
+apiVersion: serving.kserve.io/v1beta1
+kind: InferenceService
+metadata:
+  labels:
+    app.kubernetes.io/part-of: kubeflow
+    model-name: rf-bike-sharing
+    model-version: '1'
+  name: rf-model-predictor
+  namespace: kubeflow-user-example-com
+spec:
+  predictor:
+    model:
+      image: seldonio/mlserver:1.4.0
+      modelFormat:
+        name: mlflow
+      protocolVersion: v2
+      resources:
+        limits:
+          cpu: '1'
+          memory: 2Gi
+        requests:
+          cpu: 100m
+          memory: 1Gi
+      storageUri: models:/m-c543be3df66e4972b3bf56ee6af2fc84
+    serviceAccountName: kserve-s3-sa

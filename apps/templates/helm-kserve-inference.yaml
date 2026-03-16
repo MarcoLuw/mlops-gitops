@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: helm-kserve-inference
+  namespace: argocd
+spec:
+  project: default
+  source:
+    path: kserve-app/kustomize/overlays/dev
+    repoURL: {{ .Values.spec.source.repoURL }}
+    targetRevision: {{ .Values.spec.source.targetRevision }}
+  destination:
+    namespace: kubeflow-user-example-com
+    server: {{ .Values.spec.destination.server }}

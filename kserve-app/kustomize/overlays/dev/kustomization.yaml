@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+# patches:
+#   - target:
+#       group: serving.kserve.io
+#       version: v1beta1
+#       kind: InferenceService
+#       name: mlflow-v2-bsd
+#     patch: |-
+#       - op: replace
+#         path: /metadata/labels/mlflow~1model-version
+#         value: "latest"
+#       - op: replace
+#         path: /spec/predictor/serviceAccountName
+#         value: kserve-s3-sa
+#       - op: replace
+#         path: /spec/predictor/model/storageUri
+#         value: s3://lg-mlflow-compose-bucket/1/3f5e2b53068f4a309eb7bc157c114816/artifacts/model/
